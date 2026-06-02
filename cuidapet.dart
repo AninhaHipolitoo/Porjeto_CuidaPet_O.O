@@ -43,13 +43,14 @@ void exibirCabecalho() {
 void exibirMenuFuncionario() {
   print("\n=== ÁREA RESTRITA - FUNCIONÁRIOS CUIDAPET ===");
   print("1 - Registrar venda acompanhada");
-  print("2 - Fechar sistema (encerrar o dia)");
+  print("2 - Fechar sistema ");
   print("0 - Voltar ao menu principal");
   print("=============================================");
 }
 
 void exibirMenuCliente() {
-  print("\n=== MENU PRINCIPAL ===");
+  print("\n=== CUIDA PET ===");
+  print("\n=== CENTRAL DO CLIENTE ===");
   print("Opção 1 - Ver promoções");
   print("Opção 2 - Solicitar serviço");
   print("Opção 3 - Listar carrinho de compra");
