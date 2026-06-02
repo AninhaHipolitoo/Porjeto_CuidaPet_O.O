@@ -36,7 +36,7 @@ void main() {
 
 void exibirCabecalho() {
   print("\n==========================================");
-  print(" BEM VINDO AO AUTOATENDIMENTO DO CUIDAPET");
+ print(" CENTRAL DE ATENDIMENTO CUIDAPET");
   print("==========================================");
 }
 
@@ -90,7 +90,7 @@ void exibirServicos() {
 void exibirCarrinho(List<Map<String, dynamic>> carrinho) {
   print("\n=== CARRINHO DE COMPRAS ===");
   if (carrinho.isEmpty) {
-    print("Carrinho vazio!");
+    print("Nenhum item foi adicionado ao carrinho.");
   } else {
     double total = 0;
     print("Itens no carrinho: ${carrinho.length}/3\n");
@@ -177,7 +177,8 @@ void adicionarAoCarrinho(
   double valor,
 ) {
   carrinho.add({'nome': nome, 'valor': valor, 'codigo': int.parse(codigo)});
-  print("Item adicionado ao carrinho! (${carrinho.length}/3)\n");
+  print("Produto/serviço adicionado com sucesso.");
+  print("Itens no carrinho: ${carrinho.length}/3\n");
 }
 
 Map<String, dynamic> areaRestrita(int totalVendas, double valorTotalVendas) {
@@ -198,7 +199,7 @@ Map<String, dynamic> areaRestrita(int totalVendas, double valorTotalVendas) {
       totalVendas = resultado['totalVendas'];
       valorTotalVendas = resultado['valorTotalVendas'];
 
-      stdout.write("Pressione Enter para continuar...");
+      stdout.write("Tecle Enter para prosseguir...");
       stdin.readLineSync();
     } else if (opcaoFuncionario == "2") {
       exibirRelatorioEncerramento(totalVendas, valorTotalVendas);
@@ -210,7 +211,7 @@ Map<String, dynamic> areaRestrita(int totalVendas, double valorTotalVendas) {
       areaFuncionarioAtiva = false;
     } else {
       print("\nOpção inválida! Digite 1, 2 ou 0.\n");
-      stdout.write("Pressione Enter para continuar...");
+      stdout.write("Tecle Enter para prosseguir...");
       stdin.readLineSync();
     }
   }
@@ -278,7 +279,8 @@ Map<String, dynamic> atenderCliente(
   bool clienteAtivo = true;
   List<Map<String, dynamic>> carrinho = [];
 
-  print("\nOlá, $nomeCliente! Seja bem-vindo(a) ao Cuidapet!");
+  print("\nOlá, $nomeCliente!");
+print("Que bom ter você na CuidaPet.");
 
   while (clienteAtivo) {
     exibirMenuCliente();
@@ -303,17 +305,16 @@ Map<String, dynamic> atenderCliente(
       valorTotalVendas = resultado['valorTotalVendas'];
       carrinho = resultado['carrinho'];
     } else if (opcao == "0") {
-      print(
-        "\nObrigado pela visita, $nomeCliente! Volte sempre ao Cuidapet!\n",
-      );
+      print("\nAgradecemos sua visita, $nomeCliente.");
+      print("Esperamos vê-lo novamente em breve!\n");
       clienteAtivo = false;
     } else {
-      print("\nOpção inválida! Digite uma opção entre 0 e 4.\n");
-      stdin.readLineSync();
+      print("A opção informada não existe. Tente novamente digitando uma opção válida.\n");
+      print("Entre 0 e 4, por favor.\n");
     }
 
     if (opcao != "0" && opcao != "4" && opcao != "3") {
-      stdout.write("Pressione Enter para continuar...");
+      stdout.write("Tecle Enter para prosseguir...");
       stdin.readLineSync();
     }
   }
@@ -440,8 +441,9 @@ Map<String, dynamic> finalizarCompra(
 
   double valorFinal = registrarPagamentoCliente(total);
 
-  print("\nCompra finalizada com sucesso!");
-  print("Obrigado pela preferência, $nomeCliente!\n");
+ print("\nPagamento confirmado!");
+print("Compra concluída com sucesso.");
+print("Cliente: $nomeCliente\n");
 
   totalVendas++;
   valorTotalVendas += valorFinal;
